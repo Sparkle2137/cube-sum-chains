@@ -1,0 +1,9 @@
+// base generator: gen3 family.txt id n0 n1 outdir . Writes certificate <outdir>/base_<id>.bin
+#include "inc.h"
+int main(int c,char**v){ ifstream f(v[1]); int id=atoi(v[2]),n0=atoi(v[3]),n1=atoi(v[4]); int i;char ty;int a,b;bool found=false; string line; while(getline(f,line)){ if(line.empty()||line[0]=='#')continue; stringstream s(line); s>>i>>ty>>a>>b; if(i==id){found=true;break;} } if(!found)return 2;
+  auto T=[]{return chrono::duration<double>(chrono::steady_clock::now().time_since_epoch()).count();}; double t0=T();
+  for(int seed=1;seed<=6;seed++){ Inc g; g.init(ty,a,b,n1,id*100+seed); if(!g.start(n1,10,3000)) continue; if(!g.verify())return 3; vector<unsigned char> out; auto u16=[&](int x){out.push_back(x&255);out.push_back(x>>8);}; auto code=[&](int x){ int s=g.side(x),q=s?x-g.OFF:x; return q+16384*s; }; auto root=[&](int x,int w){ int s=(g.value(x)+g.value(w))/2; int r=llround(cbrt((double)s)); if(r*r*r!=s)abort(); return r; };
+    u16(n1); u16((int)g.lst.size()-1); u16(code(g.Aid)); for(int x=g.Aid;x!=g.Bid;x=g.suc[x]) out.push_back(root(x,g.suc[x])); bool ok=true; long long tot=0; int n,nf=0; for(n=n1-1;n>=n0;n--){ bool d=false; { d=g.down(8,400); if(!d){ nf++; d=g.fresh(60,3000);} } if(!d){ok=false;break;} if(!g.verify())return 3; sort(g.log.begin(),g.log.end()); u16(g.log.size()); tot+=g.log.size(); for(auto&e:g.log){u16(code(e.first));out.push_back(root(e.first,e.second));} }
+    if(!ok){ printf("id %d seed %d stuck at n=%d (%.0fs)\n",id,seed,n,T()-t0); fflush(stdout); continue; }
+    string fn=string(v[5])+"/base_"+to_string(id)+".bin"; FILE*o=fopen(fn.c_str(),"wb"); fwrite(out.data(),1,out.size(),o); fclose(o); printf("id %d %c %d %d ok changes %lld bytes %zu fresh %d time %.0f\n",id,ty,a,b,tot,out.size(),nf,T()-t0); return 0; }
+  printf("id %d FAILED\n",id); return 1; }

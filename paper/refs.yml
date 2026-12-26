@@ -1,0 +1,29 @@
+bg:
+  type: article
+  title: Fibonacci Plays Billiards
+  author: ["Berlekamp, Elwyn", "Guy, Richard"]
+  date: 2020
+  serial-number: {arxiv: "2002.03705"}
+  url: https://arxiv.org/abs/2002.03705
+gerbicz:
+  type: web
+  title: "Post 22 in the thread on the square-sum problem, mersenneforum, thread 22915"
+  author: "Gerbicz, Robert"
+  date: 2018
+puzzle:
+  type: web
+  title: "Puzzle 311. Sum to a cube (with solutions by G. Resta)"
+  author: "Rivera, Carlos"
+  url: https://primepuzzles.net/puzzles/puzz_311.htm
+psg:
+  type: web
+  title: "power-sum-graphs, release 1.1.0"
+  author: "Nouvier, Frédéric"
+  date: 2026-10-22
+  url: https://github.com/math-cafe/power-sum-graphs
+pc:
+  type: web
+  title: "Towards every n for cubes: Gerbicz's induction at k = 3 (research note, doc/en/cube-necklaces.md)"
+  author: "Nouvier, Frédéric"
+  date: 2026-10-23
+  url: https://github.com/math-cafe/powercycle
