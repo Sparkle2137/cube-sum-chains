@@ -1,0 +1,59 @@
+Second full build, separate machine, 2 jobs at a time.
+Lean (version 4.33.0, commit 5da8a13c67369827303c441170d2f4051339df4c, Release)
+Defs, Lift, Data, Row, Rows, Induction, Slices, Steps, Certificate: ok
+Base00 ok 77 s
+Base01 ok 77 s
+Base02 ok 78 s
+Base03 ok 76 s
+Base04 ok 79 s
+Base05 ok 78 s
+Base06 ok 78 s
+Base07 ok 81 s
+Base08 ok 80 s
+Base09 ok 79 s
+Base10 ok 80 s
+Base11 ok 80 s
+Base12 ok 77 s
+Base13 ok 77 s
+Base14 ok 78 s
+Base15 ok 78 s
+Base16 ok 78 s
+Base17 ok 78 s
+Base18 ok 82 s
+Base19 ok 82 s
+Base20 ok 81 s
+Base21 ok 79 s
+Base22 ok 81 s
+Base23 ok 78 s
+Base24 ok 81 s
+Base25 ok 80 s
+Base26 ok 78 s
+Base27 ok 79 s
+Base28 ok 78 s
+Base29 ok 79 s
+Base30 ok 80 s
+Base31 ok 80 s
+Base32 ok 80 s
+Base33 ok 78 s
+Base34 ok 79 s
+Base35 ok 79 s
+Base36 ok 82 s
+Base37 ok 80 s
+Base38 ok 81 s
+Base39 ok 79 s
+Base40 ok 82 s
+Base41 ok 82 s
+Base42 ok 81 s
+Base43 ok 44 s
+Base44 ok 45 s
+== Final
+CubeRow.cube_row : ∀ (n : Nat),
+  1000 ≤ n →
+    ∃ l,
+      l.Perm (List.range' 1 n) ∧
+        (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧ l.head? = some 10 ∧ l.getLast? = some 80
+CubeRow.cube_row_eventually : ∃ n₀,
+  ∀ (n : Nat), n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
+'CubeRow.cube_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_row_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL COMPILED

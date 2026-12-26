@@ -2,11 +2,24 @@
 
 **Author:** Ahmet Ertürk
 
-> Computer-assisted proof, not peer reviewed. The proof and the programs were produced largely with Claude (Anthropic); I chose the problem and directed the work. I found no earlier proof, but the search was not exhaustive.
+> Computer-assisted proof, checked in Lean 4, not peer reviewed. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); I chose the problem and directed the work. I found no earlier proof, but the search was not exhaustive.
 
 **Theorem.** For every integer `n ≥ 1000` the numbers `1, 2, …, n` can be arranged in a row so that every two neighbours sum to a perfect cube. The row can be chosen to start with `10` and end with `80`.
 
 Berlekamp and Guy (2020) expected such rows to exist for all sufficiently large `n` and gave no proof. The full proof is in [`proof.pdf`](proof.pdf).
+
+## Lean
+
+The whole theorem, including the base case, is proved in Lean 4 in [`lean/`](lean/):
+
+```lean
+theorem CubeRow.cube_row (n : Nat) (hn : 1000 ≤ n) :
+    ∃ l : List Nat, l.Perm (List.range' 1 n) ∧
+      (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧
+      l.head? = some 10 ∧ l.getLast? = some 80
+```
+
+`List.range' 1 n` is `[1, 2, …, n]`, so `l` contains each of `1, …, n` exactly once. There is no `sorry` and no `native_decide`; the Lean kernel evaluates all finite checks. The only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is not used.
 
 ## Idea
 
@@ -14,7 +27,7 @@ If `x + y = k³`, then `(8x + r) + (8y − r) = (2k)³`. So a row of small numbe
 
 ## What is proved, and how
 
-| part | how it is known |
+| part | how it is known (all three parts are also proved in Lean) |
 |---|---|
 | lifting, splitting modulo 8, joining rule, induction | by hand, in `proof.pdf` |
 | 360 joining tables | computer check, valid for all sizes at once; also printed in the PDF |
@@ -24,7 +37,6 @@ Not proved here:
 
 - closed circles for every large `n`
 - anything for `n < 1000`
-- a formal proof in Lean
 
 ## Relation to earlier work
 
@@ -53,6 +65,12 @@ gcc -O2 -o check_base2 second-check/check_base2.c
 ./check_base2 data
 ```
 
+Lean (about 100 minutes of processor time, 2–3 GB of memory per job):
+
+```sh
+cd lean && bash build.sh 4
+```
+
 ## Files
 
 | file | content |
@@ -63,6 +81,7 @@ gcc -O2 -o check_base2 second-check/check_base2.c
 | `data/base/` | the base paths, one file per pair |
 | `check_tables.py`, `check_base.cpp`, `build.py` | checkers and end-to-end test |
 | `second-check/` | second pair of checkers |
+| `lean/` | the Lean 4 proof |
 | `search/` | programs that found the family, tables and paths; not part of the proof |
 
 ## References

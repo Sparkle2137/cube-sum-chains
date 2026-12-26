@@ -1,0 +1,67 @@
+== Defs
+== Lift
+== Data
+== Row
+== Rows
+== Induction
+'CubeRow.cube_row_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Slices
+== Steps
+== Certificate
+== Base00 .. Base44 (4 at a time)
+Base00 ok 136 s
+Base02 ok 136 s
+Base03 ok 137 s
+Base01 ok 137 s
+Base04 ok 133 s
+Base06 ok 134 s
+Base05 ok 140 s
+Base07 ok 141 s
+Base09 ok 134 s
+Base08 ok 140 s
+Base10 ok 134 s
+Base11 ok 141 s
+Base12 ok 128 s
+Base13 ok 133 s
+Base14 ok 148 s
+Base15 ok 148 s
+Base16 ok 143 s
+Base17 ok 137 s
+Base18 ok 143 s
+Base19 ok 137 s
+Base21 ok 135 s
+Base20 ok 139 s
+Base23 ok 138 s
+Base22 ok 146 s
+Base25 ok 141 s
+Base24 ok 143 s
+Base26 ok 135 s
+Base27 ok 135 s
+Base28 ok 131 s
+Base29 ok 133 s
+Base31 ok 123 s
+Base30 ok 145 s
+Base34 ok 129 s
+Base32 ok 147 s
+Base33 ok 149 s
+Base35 ok 126 s
+Base37 ok 126 s
+Base36 ok 129 s
+Base38 ok 130 s
+Base39 ok 137 s
+Base43 ok 52 s
+Base44 ok 54 s
+Base40 ok 132 s
+Base42 ok 129 s
+Base41 ok 138 s
+== Final
+CubeRow.cube_row : ∀ (n : Nat),
+  1000 ≤ n →
+    ∃ l,
+      l.Perm (List.range' 1 n) ∧
+        (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧ l.head? = some 10 ∧ l.getLast? = some 80
+CubeRow.cube_row_eventually : ∃ n₀,
+  ∀ (n : Nat), n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
+'CubeRow.cube_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_row_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL COMPILED

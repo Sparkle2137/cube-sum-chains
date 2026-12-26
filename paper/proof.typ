@@ -14,10 +14,10 @@
   #v(.2em)
   #text(12pt)[Ahmet Ertürk]
   #v(.1em)
-  26 December 2026
+  27 December 2026
 ]
 
-#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, not peer reviewed. The proof and the programs were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 8)._]]
+#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, checked in Lean 4, not peer reviewed. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 8)._]]
 
 #thm("Theorem 1")[For every integer $n >= 1000$ the numbers $1, 2, dots, n$ can be arranged in a row so that every two neighbours sum to a perfect cube. In addition, the row can be chosen to start with $10$ and end with $80$.]
 
@@ -26,6 +26,7 @@ This proves, for rows, the statement "for every sufficiently large $n$". Berleka
 *How the parts are known.*
 - _By hand:_ the lifting lemma, the splitting of the ground sets, the gluing rule and the induction (Sections 2–5).
 - _By computer, finite and exact (integers only):_ (i) the 360 gluing rows printed in Appendix B, which can also be checked by hand, and (ii) the base case, that is #base.paths explicit paths, namely 45 kinds of path for each size $1000, dots, 8003$.
+- _In Lean:_ all of the above. Theorem 1 is proved in Lean 4 without extra hypotheses (Section 6).
 - _Not claimed:_ that $1000$ is the best bound. Section 8 lists what is not proved.
 
 = Idea
@@ -144,6 +145,17 @@ The end-to-end test was run for #base.tests All passed. The programs that search
 
 A second pair of checkers, in the folder `second-check`, was written separately from the first pair. Both report no error on the same data. `check_tables2.py` compares the sets element by element for $m = 12, 13, 40$; this suffices for condition 1, because the last element of every class and of every lifted set is linear in $m$ with the same slope $8$. `check_base2.c` checks all #base.paths paths.
 
+*Lean.* The folder `lean` contains a proof of Theorem 1 in Lean 4, without Mathlib. It follows Sections 2 to 5 and includes the base case: the paths of Proposition 7 are stored as rearrangements of slices, from each size to the next, and the Lean kernel evaluates the check. There is no `sorry` and no `native_decide`. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The statement is:
+
+#block(inset: (left: 1em))[
+```lean
+theorem CubeRow.cube_row (n : Nat) (hn : 1000 ≤ n) :
+    ∃ l : List Nat, l.Perm (List.range' 1 n) ∧
+      (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧
+      l.head? = some 10 ∧ l.getLast? = some 80
+```
+]
+
 = Relation to earlier work
 
 - _Squares._ R. Gerbicz proved in 2018 that $1, dots, n$ can be ordered with square neighbour sums for every $n >= 25$, and in a circle for every $n >= 32$ @gerbicz. We rely on @pc for the description of his proof. It multiplies a path by $49$, takes shifted copies and joins them. The proof here has the same outline: multiply, shift, join, use induction.
@@ -160,7 +172,6 @@ What is different here:
 - _Smaller $n$._ The bound $1000$ comes from the search, not from the problem. If the data of @psg are right, then cutting his circles gives rows for $473 <= n <= 999$, so rows exist for every $n >= 473$. We did not check those data and do not use them. The case $n < 473$ is not treated.
 - _Closed circles._ That $1, dots, n$ can be arranged in a circle for every large $n$ is not proved here: $10 + 80$ is not a cube.
 - _Novelty._ We searched and found no earlier proof. The search was not exhaustive, and the mersenneforum thread @gerbicz could not be opened.
-- _Formal proof._ The proof has not been checked in a proof assistant.
 
 #bibliography("refs.yml", title: "References", style: "ieee")
 
