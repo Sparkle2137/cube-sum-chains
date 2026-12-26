@@ -17,7 +17,7 @@
   27 December 2026
 ]
 
-#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, checked in Lean 4, not peer reviewed. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 8)._]]
+#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, not peer reviewed. Theorem 1 is checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 8)._]]
 
 #thm("Theorem 1")[For every integer $n >= 1000$ the numbers $1, 2, dots, n$ can be arranged in a row so that every two neighbours sum to a perfect cube. In addition, the row can be chosen to start with $10$ and end with $80$.]
 
@@ -27,6 +27,7 @@ This proves, for rows, the statement "for every sufficiently large $n$". Berleka
 - _By hand:_ the lifting lemma, the splitting of the ground sets, the gluing rule and the induction (Sections 2–5).
 - _By computer, finite and exact (integers only):_ (i) the 360 gluing rows printed in Appendix B, which can also be checked by hand, and (ii) the base case, that is #base.paths explicit paths, namely 45 kinds of path for each size $1000, dots, 8003$.
 - _In Lean:_ all of the above. Theorem 1 is proved in Lean 4 without extra hypotheses (Section 6).
+- _With data of F. Nouvier:_ rows also exist for $473 <= n <= 999$ (Corollary 9). This part is not in Lean.
 - _Not claimed:_ that $1000$ is the best bound. Section 8 lists what is not proved.
 
 = Idea
@@ -134,11 +135,19 @@ For each of the 45 members and each of the 7004 sizes an explicit path was found
 
 Theorem 1 is the case of member 43 of Theorem 8. $square$
 
+#thm("Corollary 9 (uses data of F. Nouvier)")[For every $n >= 473$ the numbers $1, dots, n$ can be arranged in a row so that every two neighbours sum to a perfect cube.]
+#proof[For $n >= 1000$ this is Theorem 1. For $473 <= n <= 999$ Nouvier @psg published a circle of $1, dots, n$ with cube neighbour sums; cut it at any place. The $527$ circles used here were checked directly from the definition by `small-n/check_circles.py`.]
+
+#thm("Remark 10")[There is no such row for $2 <= n <= 294$ and for $344 <= n <= 384$.]
+#proof[In a row of $n >= 2$ numbers every number has a neighbour, and only the two ends have just one. The program `small-n/no_row.py` lists, for each $n$, the possible neighbours $k^3 - x$ of every $x$. For these $n$ some $x$ has none, or more than two numbers have at most one.]
+
 = Computer checks and how to repeat them
 
 #table(columns: (auto, 1fr), stroke: .4pt, inset: 5pt,
   [`python3 check_tables.py`], [Proposition 6: all 360 rows, for all $m$ (about a second).],
   [`check_base data/family.txt data/base 1000 8003`], [Proposition 7: all #base.paths paths (about 20 seconds; build with `g++ -O2`).],
+  [`python3 small-n/check_circles.py DIR`], [Corollary 9: Nouvier's circles for $473 <= n <= 999$; `DIR` is a copy of @psg.],
+  [`python3 small-n/no_row.py`], [Remark 10.],
   [`python3 build.py N ...`], [End-to-end test, not needed for the proof: builds the ordering of $1, dots, N$ from the rows and the base and checks it from the definition.],
 )
 The end-to-end test was run for #base.tests All passed. The programs that searched for the family, the rows and the base paths are not part of the proof.
@@ -169,10 +178,12 @@ What is different here:
 
 = What is not proved here
 
-- _Smaller $n$._ The bound $1000$ comes from the search, not from the problem. If the data of @psg are right, then cutting his circles gives rows for $473 <= n <= 999$, so rows exist for every $n >= 473$. We did not check those data and do not use them. The case $n < 473$ is not treated.
+- _Smaller $n$._ By Corollary 9 and Remark 10 only the $137$ values $295 <= n <= 343$ and $385 <= n <= 472$ are left. We did not decide which of them have a row. Resta found one for $n = 305$ @puzzle.
 - _Closed circles._ That $1, dots, n$ can be arranged in a circle for every large $n$ is not proved here: $10 + 80$ is not a cube.
 - _Novelty._ We searched and found no earlier proof. The search was not exhaustive, and the mersenneforum thread @gerbicz could not be opened.
 
+#set text(9pt)
+#set par(spacing: .75em)
 #bibliography("refs.yml", title: "References", style: "ieee")
 
 #pagebreak()

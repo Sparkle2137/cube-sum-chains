@@ -2,15 +2,17 @@
 
 **Author:** Ahmet Ertürk
 
-> Computer-assisted proof, checked in Lean 4, not peer reviewed. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); I chose the problem and directed the work. I found no earlier proof, but the search was not exhaustive.
+> Computer-assisted proof, not peer reviewed. The theorem is checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); I chose the problem and directed the work. I found no earlier proof, but the search was not exhaustive.
 
 **Theorem.** For every integer `n ≥ 1000` the numbers `1, 2, …, n` can be arranged in a row so that every two neighbours sum to a perfect cube. The row can be chosen to start with `10` and end with `80`.
+
+**Corollary (uses F. Nouvier's data).** Such a row exists for every `n ≥ 473`. For `473 ≤ n ≤ 999` it comes from cutting the circles that Nouvier published in [power-sum-graphs](https://github.com/math-cafe/power-sum-graphs). I checked these 527 circles with a separate program. This part is not in Lean.
 
 Berlekamp and Guy (2020) expected such rows to exist for all sufficiently large `n` and gave no proof. The full proof is in [`proof.pdf`](proof.pdf).
 
 ## Lean
 
-The whole theorem, including the base case, is proved in Lean 4 in [`lean/`](lean/):
+The whole theorem (`n ≥ 1000`), including the base case, is proved in Lean 4 in [`lean/`](lean/):
 
 ```lean
 theorem CubeRow.cube_row (n : Nat) (hn : 1000 ≤ n) :
@@ -27,21 +29,24 @@ If `x + y = k³`, then `(8x + r) + (8y − r) = (2k)³`. So a row of small numbe
 
 ## What is proved, and how
 
-| part | how it is known (all three parts are also proved in Lean) |
+| part | how it is known |
 |---|---|
 | lifting, splitting modulo 8, joining rule, induction | by hand, in `proof.pdf` |
 | 360 joining tables | computer check, valid for all sizes at once; also printed in the PDF |
 | base case: 315,180 explicit paths for `n = 1000, …, 8003` | computer check, exact integer arithmetic |
+| all of the above, together | also proved in Lean |
+| rows for `473 ≤ n ≤ 999` | Nouvier's circles, checked by `small-n/check_circles.py`; not in Lean |
+| no row for `2 ≤ n ≤ 294` and `344 ≤ n ≤ 384` | counting the numbers with at most one possible neighbour, `small-n/no_row.py`; not in Lean |
 
 Not proved here:
 
 - closed circles for every large `n`
-- anything for `n < 1000`
+- which of the 137 values `295 ≤ n ≤ 343` and `385 ≤ n ≤ 472` have a row (Resta found one for `n = 305`)
 
 ## Relation to earlier work
 
 - **Squares.** R. Gerbicz proved the analogue for square neighbour sums in 2018 (rows for `n ≥ 25`, circles for `n ≥ 32`). The proof here has the same outline: multiply, shift, join, use induction.
-- **Cubes, single values.** G. Resta found a row for `n = 305` and a circle for `n = 473` ([Puzzle 311](https://primepuzzles.net/puzzles/puzz_311.htm)). F. Nouvier reports circles for every `n` from 473 to 10000 and conjectures them for every `n ≥ 473` ([power-sum-graphs](https://github.com/math-cafe/power-sum-graphs)). If his data are right, then rows exist for every `n ≥ 473`. I did not check those data, and the proof does not use them.
+- **Cubes, single values.** G. Resta found a row for `n = 305` and a circle for `n = 473` ([Puzzle 311](https://primepuzzles.net/puzzles/puzz_311.htm)). F. Nouvier reports circles for every `n` from 473 to 10000 and conjectures them for every `n ≥ 473` ([power-sum-graphs](https://github.com/math-cafe/power-sum-graphs)). The corollary uses his circles for `n ≤ 999`. I did not check the larger ones, and the theorem does not use his data.
 - **Cubes, all large n.** Nouvier's research note `doc/en/cube-necklaces.md` in [powercycle](https://github.com/math-cafe/powercycle) (version of 23 October 2026) studies how to carry Gerbicz's proof over to cubes, with the factors 125 and 1331. It says that nothing in it is a result yet.
 
 What is different here: the factor is 8, with chains of half-integers for the residue 4; two-sided chains replace the sign condition between two paths; and a family of 45 kinds and end pairs reproduces itself in the induction. Section 7 of the PDF gives details.
@@ -65,6 +70,13 @@ gcc -O2 -o check_base2 second-check/check_base2.c
 ./check_base2 data
 ```
 
+Values below 1000 (the first script needs a copy of Nouvier's repository, see the comment in it):
+
+```sh
+python3 small-n/check_circles.py power-sum-graphs
+python3 small-n/no_row.py
+```
+
 Lean (about 100 minutes of processor time, 2–3 GB of memory per job):
 
 ```sh
@@ -82,6 +94,7 @@ cd lean && bash build.sh 4
 | `check_tables.py`, `check_base.cpp`, `build.py` | checkers and end-to-end test |
 | `second-check/` | second pair of checkers |
 | `lean/` | the Lean 4 proof |
+| `small-n/` | the two scripts for `n < 1000` |
 | `search/` | programs that found the family, tables and paths; not part of the proof |
 
 ## References
