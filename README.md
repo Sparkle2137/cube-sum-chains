@@ -1,8 +1,8 @@
 # Rows and circles of 1, …, n with cube neighbour sums
 
-**Author:** Ahmet Ertürk
+**Author:** Ahmet Ertürk, with Claude (Anthropic). **Contact:** ahmet.erturk@ug.bilkent.edu.tr
 
-> Computer-assisted proof, not peer reviewed. Theorem 1 is checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); I chose the problem and directed the work. I found no earlier proof, but the search was not exhaustive.
+> Computer-assisted proof, not peer reviewed. Both theorems are checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); I chose the problem and directed the work. I found no earlier proof, but the search was not exhaustive.
 
 **Theorem 1 (circles).** For `n ≥ 3`, the numbers `1, 2, …, n` can be arranged in a circle so that every two neighbours sum to a perfect cube **if and only if `n ≥ 473`**.
 
@@ -16,6 +16,8 @@ If `x + y = k³`, then `(8x + r) + (8y − r) = (2k)³`. So a row of small numbe
 
 There is no circle for `n ≤ 472` because some number then has at most one possible neighbour. For `296 ≤ n ≤ 472` this number is 256: its possible neighbours are 87 and 473.
 
+For the difficult sizes without a row (295 to 343) there is a cut: a set `S` of numbers whose removal leaves at least `|S| + 2` classes with no possible neighbours in different classes. A row would leave at most `|S| + 1` pieces.
+
 ## What is proved, and how
 
 | part | how it is known | in Lean |
@@ -25,8 +27,8 @@ There is no circle for `n ≤ 472` because some number then has at most one poss
 | base cases: 315,180 paths (`1000 ≤ n ≤ 8003`), 63,031 circles (`1000 ≤ n ≤ 64030`) | explicit data, checked by computer | yes |
 | circles for `473 ≤ n ≤ 999` | explicit data of F. Nouvier, checked by computer | yes |
 | no circle for `n ≤ 472` | by hand, with six numbers | yes |
-| rows for `n = 305, 333` and `385 ≤ n ≤ 472` | explicit data, checked by computer | no |
-| no row for the other `n ≤ 384` | exhaustive computer search | no |
+| rows for `n = 305, 333` and `385 ≤ n ≤ 472` | explicit data, checked by computer | yes |
+| no row for the other `n ≤ 384` | counting and cuts, checked by computer; exhaustive search as a second check | yes |
 
 ## Lean
 
@@ -35,9 +37,14 @@ theorem CubeRow.cube_circle_iff (n : Nat) (hn : 1 ≤ n) :
     (∃ l : List Nat, l.Perm (List.range' 1 n) ∧
       ∀ (i : Nat) (h : i < l.length),
         ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3) ↔ 473 ≤ n
+
+theorem CubeRow.cube_row_iff (n : Nat) (hn : 2 ≤ n) :
+    (∃ l : List Nat, l.Perm (List.range' 1 n) ∧
+      ∀ (i : Nat) (h : i + 1 < l.length),
+        ∃ k, l[i] + l[i + 1] = k ^ 3) ↔ n = 305 ∨ n = 333 ∨ 385 ≤ n
 ```
 
-`List.range' 1 n` is `[1, 2, …, n]`, so `l` contains each of `1, …, n` exactly once, and `(i + 1) % l.length` makes the list a circle. There is no `sorry` and no `native_decide`; the Lean kernel evaluates all finite checks. The only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is not used. See [`lean/`](lean/).
+`List.range' 1 n` is `[1, 2, …, n]`, so `l` contains each of `1, …, n` exactly once, and `(i + 1) % l.length` makes the list a circle. (The proof that this index is in range is left out here.) There is no `sorry` and no `native_decide`; the Lean kernel evaluates all finite checks. The only axioms are Lean's three standard ones (`propext`, `Classical.choice`, `Quot.sound`). Mathlib is not used. See [`lean/`](lean/).
 
 ## Relation to earlier work
 
@@ -60,6 +67,7 @@ python3 circles/check_circle_rows.py                      # the 64 cyclic rows
 gcc -O2 -o check_circles circles/check_circles.c
 ./check_circles lean/cert                                 # the 63,031 circles
 python3 small-n/check_small.py                            # rows and circles for n < 1000, no circle for n < 473
+python3 small-n/check_cuts.py                             # no row for 295..343 except 305 and 333
 g++ -O2 -o search_rows small-n/search_rows.cpp
 ./search_rows 2 472                                       # which n <= 472 have a row
 python3 build.py 100000                                   # build and check one row

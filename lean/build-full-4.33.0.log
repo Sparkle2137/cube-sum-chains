@@ -1,0 +1,201 @@
+One build of the whole folder from scratch in a clean clone (commit 74b77f3 plus the new files): bash build.sh 4, on 4 cores.
+Lean (version 4.33.0, x86_64-unknown-linux-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)
+Sun Dec 27 07:14:06 UTC 2026
+== Defs
+== Lift
+CubeRow/Lift.lean:51:89: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lift, Bool.false_eq_true, if_false, and_false, and_true, Prod.mk.injEq, Nat.add_zero, reduceCtorEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CubeRow/Lift.lean:52:22: warning: This simp argument is unused:
+  reduceCtorEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lift, Bool.false_eq_true, if_false, and_false, and_true, Prod.mk.injEq, false_and, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CubeRow/Lift.lean:56:14: warning: This simp argument is unused:
+  this
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CubeRow/Lift.lean:64:68: warning: This simp argument is unused:
+  false_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [lift, if_true, and_false, and_true, Prod.mk.injEq, if_false, Nat.add_zero, reduceCtorEq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== Data
+== Row
+== Rows
+== Induction
+'CubeRow.cube_row_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Slices
+== Steps
+== Certificate
+== CircleData
+== CircleRow
+CubeRow/CircleRow.lean:47:87: warning: This simp argument is unused:
+  reduceCtorEq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [emb, Bool.false_eq_true, if_false, and_false, and_true, Nat.add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+CubeRow/CircleRow.lean:51:14: warning: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+== CircleSlices
+== CircleCert
+== CircleStart
+== SmallData
+== SmallCheck
+== SmallRowCheck
+== SmallRowData
+== explicit data: SmallRows (rows, n <= 472), Small0 .. Small3, Seg00 .. Seg15 (circles), Base00 .. Base44 (rows), 4 at a time
+Small0 ok 7 s
+Small1 ok 8 s
+Small2 ok 10 s
+Small3 ok 14 s
+SmallRows ok 65 s
+seg_1: sizes 16037..22657, 49 blocks
+Seg01 ok 81 s
+seg_2: sizes 22657..27740, 49 blocks
+Seg02 ok 79 s
+seg_0: sizes 1000..16037, 55 blocks
+Seg00 ok 97 s
+seg_3: sizes 27740..32027, 48 blocks
+Seg03 ok 85 s
+seg_4: sizes 32027..35803, 47 blocks
+Seg04 ok 89 s
+seg_5: sizes 35803..39218, 47 blocks
+Seg05 ok 91 s
+seg_6: sizes 39218..42359, 47 blocks
+Seg06 ok 91 s
+seg_7: sizes 42359..45282, 47 blocks
+Seg07 ok 92 s
+seg_8: sizes 45282..48027, 47 blocks
+Seg08 ok 95 s
+seg_9: sizes 48027..50624, 47 blocks
+Seg09 ok 99 s
+seg_10: sizes 50624..53094, 46 blocks
+Seg10 ok 98 s
+seg_11: sizes 53094..55454, 46 blocks
+Seg11 ok 100 s
+seg_12: sizes 55454..57717, 47 blocks
+Seg12 ok 96 s
+seg_13: sizes 57717..59896, 46 blocks
+Seg13 ok 96 s
+seg_14: sizes 59896..61997, 45 blocks
+Seg14 ok 96 s
+seg_15: sizes 61997..64030, 46 blocks
+Seg15 ok 80 s
+Base00 ok 83 s
+Base01 ok 79 s
+Base02 ok 78 s
+Base03 ok 72 s
+Base04 ok 72 s
+Base05 ok 73 s
+Base06 ok 72 s
+Base07 ok 73 s
+Base08 ok 73 s
+Base09 ok 70 s
+Base10 ok 70 s
+Base11 ok 70 s
+Base12 ok 71 s
+Base13 ok 71 s
+Base14 ok 71 s
+Base15 ok 71 s
+Base16 ok 71 s
+Base17 ok 70 s
+Base18 ok 72 s
+Base19 ok 73 s
+Base20 ok 76 s
+Base21 ok 74 s
+Base22 ok 73 s
+Base23 ok 72 s
+Base24 ok 73 s
+Base25 ok 74 s
+Base26 ok 74 s
+Base27 ok 76 s
+Base28 ok 75 s
+Base29 ok 75 s
+Base30 ok 75 s
+Base31 ok 74 s
+Base32 ok 72 s
+Base33 ok 71 s
+Base34 ok 71 s
+Base35 ok 71 s
+Base36 ok 72 s
+Base37 ok 71 s
+Base38 ok 71 s
+Base39 ok 69 s
+Base43 ok 27 s
+Base40 ok 74 s
+Base41 ok 70 s
+Base42 ok 71 s
+Base44 ok 28 s
+== Final
+CubeRow.cube_row : ∀ (n : Nat),
+  1000 ≤ n →
+    ∃ l,
+      l.Perm (List.range' 1 n) ∧
+        (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧ l.head? = some 10 ∧ l.getLast? = some 80
+CubeRow.cube_row_eventually : ∃ n₀,
+  ∀ (n : Nat), n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
+'CubeRow.cube_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_row_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CircleFinal
+CubeRow.cube_circle : ∀ (n : Nat),
+  1000 ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3
+CubeRow.cube_circle_eventually : ∃ n₀,
+  ∀ (n : Nat),
+    n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3
+'CubeRow.cube_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_circle_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CircleSmall
+== CircleAll
+CubeRow/CircleAll.lean:11:40: warning: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+CubeRow.cube_circle_iff : ∀ (n : Nat),
+  1 ≤ n →
+    ((∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3) ↔
+      473 ≤ n)
+CubeRow.cube_row_473 : ∀ (n : Nat),
+  473 ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
+'CubeRow.cube_circle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_row_473' depends on axioms: [propext, Classical.choice, Quot.sound]
+== NoRowDegree
+== NoRowCut
+== NoRowData
+== certificates: no row for n = 295 .. 304, 306 .. 332, 334 .. 343
+NoRow295 ok 6 s
+NoRow334 ok 9 s
+NoRow306 ok 13 s
+NoRow319 ok 14 s
+== RowAll
+CubeRow.cube_row_iff : ∀ (n : Nat),
+  2 ≤ n →
+    ((∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ↔
+      n = 305 ∨ n = 333 ∨ 385 ≤ n)
+'CubeRow.cube_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL COMPILED
+
+real	21m1.701s
+user	80m5.672s
+sys	0m38.434s
+Sun Dec 27 07:35:08 UTC 2026

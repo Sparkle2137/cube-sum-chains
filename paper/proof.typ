@@ -15,12 +15,14 @@
 #align(center)[
   #text(16pt, weight: "bold")[Rows and circles of $1, dots, n$ with cube neighbour sums]
   #v(.2em)
-  #text(12pt)[Ahmet Ertürk]
+  #text(12pt)[Ahmet Ertürk, with Claude (Anthropic)]
+  #v(-.3em)
+  #text(10pt)[Contact: ahmet.erturk\@ug.bilkent.edu.tr]
   #v(.1em)
   27 December 2026
 ]
 
-#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, not peer reviewed. Theorem 1 is checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 11)._]]
+#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, not peer reviewed. Theorems 1 and 2 are checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 11)._]]
 
 #thm("Theorem 1 (circles)")[Let $n >= 3$. The numbers $1, 2, dots, n$ can be arranged in a circle so that every two neighbours sum to a perfect cube if and only if $n >= 473$.]
 
@@ -36,8 +38,8 @@ Berlekamp and Guy @bg expected such rows and circles to exist for all sufficient
   [base cases: #base.paths paths ($1000 <= n <= 8003$) and 63,031 circles ($1000 <= n <= 64030$)], [explicit data, checked by computer], [yes],
   [circles for $473 <= n <= 999$], [explicit data of F. Nouvier @psg, checked by computer], [yes],
   [no circle for $n <= 472$], [by hand, with six numbers (Proposition 16)], [yes],
-  [rows for $n = 305, 333$ and $385 <= n <= 472$], [explicit data, checked by computer], [no],
-  [no row for the other $n <= 384$], [exhaustive computer search (Proposition 17)], [no],
+  [rows for $n = 305, 333$ and $385 <= n <= 472$], [explicit data, checked by computer], [yes],
+  [no row for the other $n <= 384$], [counting and cuts, checked by computer (Proposition 17)], [yes],
 )
 
 = Idea
@@ -109,7 +111,7 @@ _Sizes._ In all cases the size is $floor((Lambda_s - r) slash 8)$ or larger, or 
 
 A _gluing row_ for a member $(T; a, b)$ of $cal(F)$ and a residue $t$ is a sequence of pieces
 $ S_1, S_2, dots, S_K $
-where each $S_i$ is a lift of an object of a member of $cal(F)$ (possibly reversed) or a single number, such that for every $m$, with $n' = 8m + t$:
+where each $S_i$ is a lift of an object of a member of $cal(F)$ (possibly reversed) or a single number, such that for every $m$ with $n' = 8m + t >= 20$:
 + the ground sets of the pieces are exactly the classes of Lemma 4 for $(T, n')$, where a class of kind $Z$ may be replaced as in Remark 5;
 + for each $i < K$ the last element of $S_i$ and the first element of $S_(i+1)$ sum to a cube and, if $T$ has sides, lie on different sides;
 + the first element of $S_1$ and the last element of $S_K$ are the ends $a$ and $b$, in one order or the other.
@@ -147,7 +149,7 @@ In particular, for every $n >= 1000$ there is a row of $1, dots, n$ that starts 
 
 = Lifting and splitting with the factor 64
 
-_Why not the factor $8$._ With the factor $8$ the numbers $1, dots, n$ split into the classes $0, plus.minus 1, plus.minus 2, plus.minus 3, 4$ modulo $8$. An even cube is divisible by $8$, so two numbers of the same parity from different classes never sum to a cube. The pieces would have to alternate in parity around the circle, which is impossible with three even and two odd classes. With the factor $64 = 4^3$ there are $33$ classes, and even numbers from different classes can sum to a cube, for example $2 + 6 = 8$. A single step from size about $n slash 64$ to $n$ is then enough.
+_Why not the factor $8$._ With the factor $8$ the numbers $1, dots, n$ split into the classes $0, plus.minus 1, plus.minus 2, plus.minus 3, 4$ modulo $8$. An even cube is divisible by $8$, so two numbers of the same parity from different classes never sum to a cube. If every class is one piece, the pieces have to alternate in parity around the circle, which is impossible with three even and two odd classes. Splitting a class as in Remark 5 does not help for $n equiv 0$ and $n equiv 7$ modulo $8$, because then no class has kind $Z$. With the factor $64 = 4^3$ there are $33$ classes, and even numbers from different classes can sum to a cube, for example $2 + 6 = 8$. A single step from size about $n slash 64$ to $n$ is then enough.
 
 As in Lemma 3, if $x + y = k^3$ then $(64x + c) + (64y - c) = (4k)^3$. So an object of kind $C$ or $Z$ can be lifted by $x_L |-> 64x + c$, $y_R |-> 64y - c$, and an object of kind $A$ or $H$ by $x |-> 64x$; consecutive elements still sum to cubes.
 
@@ -181,7 +183,7 @@ One explicit circle for each of these 63,031 sizes was found by a heuristic sear
 = Sizes below 1000
 
 #thm("Proposition 15 (data of F. Nouvier)")[For every $n$ with $473 <= n <= 999$ the numbers $1, dots, n$ can be arranged in a circle with cube neighbour sums.]
-Nouvier published such circles for $473 <= n <= 10000$ in @psg, in the public domain. The $527$ circles used here are copied in `small-n/circles.txt` and were checked again from the definition. The first of them, $n = 473$, was found by G. Resta @puzzle.
+Nouvier published such circles for $473 <= n <= 10000$ in @psg, in the public domain. The $527$ circles used here are copied in `small-n/circles.txt` and were checked again from the definition. A circle for $n = 473$ was already found by G. Resta @puzzle.
 
 #thm("Proposition 16")[For $3 <= n <= 472$ there is no circle.]
 #proof[In a circle of $n >= 3$ numbers every number $x$ has two different neighbours, and they are of the form $k^3 - x$. The following number $x$ has at most one possible neighbour in ${1, dots, n}$ different from $x$.
@@ -198,7 +200,9 @@ For example, for $x = 256$ the cubes above $256$ give $343 - 256 = 87$, then $51
 #thm("Proposition 17 (computer)")[Let $2 <= n <= 472$. The numbers $1, dots, n$ can be arranged in a row with cube neighbour sums if and only if $n = 305$, $n = 333$ or $n >= 385$.]
 The $90$ rows are listed in `small-n/rows.txt` and were checked from the definition. For $n = 305$ a row was already found by G. Resta @puzzle. For the other $381$ sizes there is no row:
 - For $2 <= n <= 294$ and $344 <= n <= 384$ some number has no possible neighbour, or more than two numbers have at most one. This is impossible in a row, where only the two ends have a single neighbour.
-- For $295 <= n <= 304$, $306 <= n <= 332$ and $334 <= n <= 343$ an exhaustive search finds no row. It branches on whether two given numbers are neighbours. It uses only that a number with two known neighbours has no others, that a number with two possible neighbours left must have both, and that a cycle must not close early. The largest case ($n = 339$) needs $442$ nodes. A general constraint solver gives the same answer for all $137$ sizes from $295$ to $343$ and from $385$ to $472$.
+- For $295 <= n <= 304$, $306 <= n <= 332$ and $334 <= n <= 343$ there is a _cut_: a set $S$ of numbers such that the other numbers fall into at least $|S| + 2$ classes, with no possible neighbours in different classes. If the numbers of $S$ are removed from a row, at most $|S| + 1$ pieces remain, and each piece lies in one class. This is a contradiction. For example, for $n = 300$ there is such a set with $|S| = 88$ that leaves $90$ classes. One cut is enough for $45$ of the $47$ sizes. For $n = 303$ and $n = 335$ cases are distinguished first: for a number $v$ and two possible neighbours $a, b$, in every row $v$ is not next to $a$, or not next to $b$, or next to no number except $a$ and $b$. Then $5$ and $7$ cuts are enough. The $57$ cuts are listed in `lean/CubeRow/NoRowData.lean`.
+
+As a second check, an exhaustive search (`small-n/search_rows.cpp`, at most $442$ nodes for each size) and a general constraint solver give the same answer for all $137$ sizes from $295$ to $343$ and from $385$ to $472$.
 
 *Proof of Theorem 2.* For $n >= 473$ cut a circle of Theorem 1 at any place. For $n <= 472$ this is Proposition 17. $square$
 
@@ -210,14 +214,15 @@ The $90$ rows are listed in `small-n/rows.txt` and were checked from the definit
   [`python3 circles/check_circle_rows.py`], [Proposition 12: all 64 cyclic rows, for all $m$.],
   [`check_circles lean/cert`], [Proposition 14: all 63,031 circles.],
   [`python3 small-n/check_small.py`], [Propositions 15 and 16, and the rows of Proposition 17.],
-  [`search_rows 2 472`], [Proposition 17: the exhaustive search.],
+  [`python3 small-n/check_cuts.py`], [Proposition 17: the cuts.],
+  [`search_rows 2 472`], [Second check of Proposition 17 by exhaustive search.],
   [`python3 build.py N ...`], [End-to-end test, not needed for the proof: builds a row of $1, dots, N$ and checks it.],
 )
 Each check takes less than a minute. The programs that searched for the family, the rows and the base cases are not part of the proof.
 
 A second pair of checkers for Propositions 7 and 8, in the folder `second-check`, was written separately from the first pair. Both report no error on the same data. `check_tables2.py` compares the sets element by element for $m = 12, 13, 40$; this suffices for condition 1, because the last element of every class and of every lifted set is linear in $m$ with the same slope $8$.
 
-*Lean.* The folder `lean` contains a proof of Theorem 1 in Lean 4, without Mathlib and without extra hypotheses. It includes all explicit paths and circles; the Lean kernel evaluates the checks. There is no `sorry` and no `native_decide`. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The statement is:
+*Lean.* The folder `lean` contains proofs of Theorems 1 and 2 in Lean 4, without Mathlib and without extra hypotheses. It includes all explicit paths and circles; the Lean kernel evaluates the checks. There is no `sorry` and no `native_decide`. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The statements are:
 
 #block(inset: (left: 1em))[
 ```lean
@@ -225,9 +230,14 @@ theorem CubeRow.cube_circle_iff (n : Nat) (hn : 1 ≤ n) :
     (∃ l : List Nat, l.Perm (List.range' 1 n) ∧
       ∀ (i : Nat) (h : i < l.length),
         ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3) ↔ 473 ≤ n
+
+theorem CubeRow.cube_row_iff (n : Nat) (hn : 2 ≤ n) :
+    (∃ l : List Nat, l.Perm (List.range' 1 n) ∧
+      ∀ (i : Nat) (h : i + 1 < l.length),
+        ∃ k, l[i] + l[i + 1] = k ^ 3) ↔ n = 305 ∨ n = 333 ∨ 385 ≤ n
 ```
 ]
-Here `List.range' 1 n` is the list $1, 2, dots, n$, and the index `(i + 1) % l.length` makes the list a circle. (For $n = 1, 2$ this formal statement asks whether $1 + 1$ or $1 + 2$ is a cube.) The folder also contains the row statements for $n >= 1000$, with ends $10$ and $80$, and for $n >= 473$. Proposition 17 is not in Lean.
+Here `List.range' 1 n` is the list $1, 2, dots, n$, and the index `(i + 1) % l.length` makes the list a circle. The proof that this index is in range is left out in the display. (For $n = 1, 2$ this formal statement asks whether $1 + 1$ or $1 + 2$ is a cube.) The folder also contains the statement that for $n >= 1000$ there is a row from $10$ to $80$.
 
 = Relation to earlier work
 
@@ -245,7 +255,6 @@ What is different here:
 = What is not claimed
 
 - _Novelty._ We searched and found no earlier proof of Theorem 1 or Theorem 2. The search was not exhaustive; the mersenneforum thread @gerbicz could not be opened, and MathSciNet and zbMATH were not searched.
-- _Lean._ Proposition 17, and so Theorem 2 for $n <= 472$, is not in Lean.
 - _Peer review._ Nobody outside this project has reviewed the proof.
 
 #set text(9pt)
