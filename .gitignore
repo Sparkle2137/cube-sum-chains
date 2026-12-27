@@ -5,3 +5,12 @@ __pycache__/
 *.ilean
 /check_circles
 /search_rows
+/k3-plus-c/check_base
+/k3-plus-c/check_base2
+/k3-plus-c/gen_base
+/k3-plus-c/small
+/k3-plus-c/none2
+/k3-plus-c/rows.txt
+/k3-plus-c/strip.txt
+/k3-plus-c/strip_free.txt
+/k3-plus-c/cov_*.txt

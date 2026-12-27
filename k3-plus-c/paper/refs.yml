@@ -1,0 +1,67 @@
+bg:
+  type: article
+  title: Fibonacci Plays Billiards
+  author: ["Berlekamp, Elwyn", "Guy, Richard"]
+  date: 2020
+  serial-number: {arxiv: "2002.03705"}
+  url: https://arxiv.org/abs/2002.03705
+gerbicz:
+  type: web
+  title: "Post 22 in the thread on the square-sum problem, mersenneforum, thread 22915"
+  author: "Gerbicz, Robert"
+  date: 2018
+puzzle:
+  type: web
+  title: "Puzzle 311. Sum to a cube (with solutions by G. Resta)"
+  author: "Rivera, Carlos"
+  url: https://primepuzzles.net/puzzles/puzz_311.htm
+psg:
+  type: web
+  title: "power-sum-graphs, release 1.1.0"
+  author: "Nouvier, Frédéric"
+  date: 2026-10-22
+  url: https://github.com/math-cafe/power-sum-graphs
+jan:
+  type: article
+  title: "Triangular and pentagonal chains: 1, ..., n in a row with every neighbouring sum triangular (preprint, 20 November 2026)"
+  author: "Jandhyala, Vamshi"
+  date: 2026-11-20
+  serial-number: {doi: "10.5281/zenodo.24397796"}
+  url: https://doi.org/10.5281/zenodo.24397796
+jsw:
+  type: article
+  title: "Richard Guy and Number Theory"
+  author: [{name: "Jacobson Jr.", given-name: "Michael J."}, "Scheidler, Renate", "Williams, Hugh C."]
+  date: 2020-09
+  parent: {type: periodical, title: "CMS Notes", volume: 52, issue: 4}
+  url: https://notes.math.ca/en/article/richard-guy-and-number-theory/
+wgs:
+  type: article
+  title: "Difference Necklaces"
+  author: ["White, Ethan P.", "Guy, Richard K.", "Scheidler, Renate"]
+  date: 2020
+  serial-number: {arxiv: "2006.15250"}
+  url: https://arxiv.org/abs/2006.15250
+oeis:
+  type: web
+  title: "Sequence A304120 in the On-Line Encyclopedia of Integer Sequences"
+  author: "Knight, Benjamin"
+  date: 2018
+  url: https://oeis.org/A304120
+cubes:
+  type: web
+  title: "Rows and circles of 1, ..., n with cube neighbour sums (proof.pdf in the repository cube-sum-chains)"
+  author: "Ertürk, Ahmet"
+  date: 2026-12
+  url: https://github.com/Sparkle2137/cube-sum-chains
+squares:
+  type: web
+  title: "Neighbour sums of the form k² + c (repository neighbour-sums-k2-plus-c)"
+  author: "Ertürk, Ahmet"
+  date: 2026-12
+  url: https://github.com/Sparkle2137/neighbour-sums-k2-plus-c
+mo:
+  type: web
+  title: "MathOverflow question 199846"
+  date: 2015
+  url: https://mathoverflow.net/q/199846

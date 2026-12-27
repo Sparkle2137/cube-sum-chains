@@ -10,6 +10,8 @@
 
 Berlekamp and Guy (2020) expected such rows and circles to exist for all sufficiently large `n` and gave no proof. Nouvier (2026) conjectured Theorem 1. The full proof is in [`proof.pdf`](proof.pdf).
 
+**Extension.** The folder [`k3-plus-c/`](k3-plus-c/) treats neighbour sums `k³ + c` for every `c ≥ 0`. For `c ≥ 90` a row exists if and only if `n ≥ c − 1`. That proof is computer-assisted; everything in it except one large finite computation is checked in Lean 4.
+
 ## Idea
 
 If `x + y = k³`, then `(8x + r) + (8y − r) = (2k)³`. So a row of small numbers gives rows on the residue classes modulo 8 of larger numbers. These pieces are joined end to end, and induction gives rows for every `n ≥ 1000`. For circles the same is done once with the factor 64.
@@ -98,6 +100,7 @@ cd lean && bash build.sh 2
 | `small-n/` | explicit rows and circles for `n < 1000`, with checkers and the exhaustive search |
 | `check_tables.py`, `check_base.cpp`, `build.py` | checkers for the row version |
 | `second-check/` | second pair of checkers |
+| `k3-plus-c/` | the extension to neighbour sums `k³ + c`: proof, data, checkers and Lean files |
 | `search/` | programs that found the family, the rows and the paths; not part of the proof |
 
 ## References
