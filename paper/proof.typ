@@ -1,34 +1,44 @@
-#set document(title: "Ordering 1, ..., n with cube neighbour sums, for every n >= 1000", author: "Ahmet Ertürk")
+#set document(title: "Rows and circles of 1, ..., n with cube neighbour sums", author: "Ahmet Ertürk")
 #set page(paper: "a4", margin: (x: 2.3cm, y: 2.2cm), numbering: "1")
 #set text(size: 10.5pt, lang: "en")
 #set par(justify: true)
 #set heading(numbering: "1.")
 #show heading: set block(above: 1.3em, below: .7em)
+#show table: set block(breakable: false)
 #let thm(kind, body) = block(width: 100%, inset: (x: 9pt, y: 7pt), stroke: (left: 1.5pt + rgb("#3b5b92")), fill: rgb("#f5f7fb"))[*#kind.* #body]
 #let proof(body) = block(width: 100%)[_Proof._ #body #h(1fr) $square$]
 #let data = json("data.json")
 #let base = json("base.json")
 
+#let circ = json("circle_rows.json")
+
 #align(center)[
-  #text(16pt, weight: "bold")[Ordering $1, dots, n$ with cube neighbour sums, \ for every $n >= 1000$]
+  #text(16pt, weight: "bold")[Rows and circles of $1, dots, n$ with cube neighbour sums]
   #v(.2em)
   #text(12pt)[Ahmet Ertürk]
   #v(.1em)
   27 December 2026
 ]
 
-#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, not peer reviewed. Theorem 1 is checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 8)._]]
+#block(width: 100%, inset: (x: 1.2cm))[#text(9.5pt)[_Computer-assisted proof, not peer reviewed. Theorem 1 is checked in Lean 4. The proof, the programs and the Lean code were produced largely with Claude (Anthropic); the author chose the problem and directed the work. We found no earlier proof, but the search was not exhaustive (Section 11)._]]
 
-#thm("Theorem 1")[For every integer $n >= 1000$ the numbers $1, 2, dots, n$ can be arranged in a row so that every two neighbours sum to a perfect cube. In addition, the row can be chosen to start with $10$ and end with $80$.]
+#thm("Theorem 1 (circles)")[Let $n >= 3$. The numbers $1, 2, dots, n$ can be arranged in a circle so that every two neighbours sum to a perfect cube if and only if $n >= 473$.]
 
-This proves, for rows, the statement "for every sufficiently large $n$". Berlekamp and Guy @bg expected it to hold and gave no proof. They also expected closed circles, which are not treated here. Section 7 compares the result with earlier work.
+#thm("Theorem 2 (rows)")[Let $n >= 2$. The numbers $1, 2, dots, n$ can be arranged in a row so that every two neighbours sum to a perfect cube if and only if $n = 305$, $n = 333$ or $n >= 385$.]
+
+Berlekamp and Guy @bg expected such rows and circles to exist for all sufficiently large $n$ and gave no proof. Nouvier @psg conjectured Theorem 1. Section 10 compares the results with earlier work.
 
 *How the parts are known.*
-- _By hand:_ the lifting lemma, the splitting of the ground sets, the gluing rule and the induction (Sections 2–5).
-- _By computer, finite and exact (integers only):_ (i) the 360 gluing rows printed in Appendix B, which can also be checked by hand, and (ii) the base case, that is #base.paths explicit paths, namely 45 kinds of path for each size $1000, dots, 8003$.
-- _In Lean:_ all of the above. Theorem 1 is proved in Lean 4 without extra hypotheses (Section 6).
-- _With data of F. Nouvier:_ rows also exist for $473 <= n <= 999$ (Corollary 9). This part is not in Lean.
-- _Not claimed:_ that $1000$ is the best bound. Section 8 lists what is not proved.
+#table(columns: (1.15fr, 1fr, auto), align: left, stroke: .4pt, inset: 5pt,
+  [*part*], [*how it is known*], [*in Lean*],
+  [lifting, splitting, joining, induction (Sections 3–7)], [by hand], [yes],
+  [360 joining rows and 64 cyclic rows], [finite check for all sizes at once; printed in Appendices B and C], [yes],
+  [base cases: #base.paths paths ($1000 <= n <= 8003$) and 63,031 circles ($1000 <= n <= 64030$)], [explicit data, checked by computer], [yes],
+  [circles for $473 <= n <= 999$], [explicit data of F. Nouvier @psg, checked by computer], [yes],
+  [no circle for $n <= 472$], [by hand, with six numbers (Proposition 16)], [yes],
+  [rows for $n = 305, 333$ and $385 <= n <= 472$], [explicit data, checked by computer], [no],
+  [no row for the other $n <= 384$], [exhaustive computer search (Proposition 17)], [no],
+)
 
 = Idea
 
@@ -53,22 +63,22 @@ A _cube_ is $k^3$ with $k >= 1$. For an integer $n >= 1$ the _ground set of size
 
 In the kinds with sides, the same number on side $L$ and on side $R$ counts as two different elements, written $x_L$ and $x_R$.
 
-An _object_ of kind $T$ and size $n$ with ends $(a, b)$ is a sequence that starts at $a$, ends at $b$, contains every element of the ground set exactly once, and in which any two consecutive elements sum to a cube and, in the kinds with sides, lie on different sides. Reversing an object gives an object with the ends exchanged. An object of kind $A$ and size $n$ is exactly an ordering as in Theorem 1.
+An _object_ of kind $T$ and size $n$ with ends $(a, b)$ is a sequence that starts at $a$, ends at $b$, contains every element of the ground set exactly once, and in which any two consecutive elements sum to a cube and, in the kinds with sides, lie on different sides. Reversing an object gives an object with the ends exchanged. An object of kind $A$ and size $n$ is exactly a row of $1, dots, n$ with cube neighbour sums.
 
 *The family.* Let $cal(F)$ be the list of 45 pairs (kind, ends) in Appendix A; its members are numbered $0, dots, 44$. All ends are at most $91.5$. For $n >= 1$ let $P(n)$ be the statement:
 
 #align(center)[_for every member of $cal(F)$ there is an object of size $n$ of that kind with those ends._]
 
-Member 43 is kind $A$ with ends $10$ and $80$, so Theorem 1 follows from "$P(n)$ for all $n >= 1000$".
+Member 43 is kind $A$ with ends $10$ and $80$. So if $P(n)$ holds for all $n >= 1000$, then rows exist for all these $n$. Sections 3 to 5 prove this. Sections 6 and 7 use the same family to build circles.
 
-= Lifting and splitting
+= Lifting and splitting with the factor 8
 
-#thm("Lemma 2 (lifting)")[Let $S$ be an object of a kind with sides, $q$ an integer or half-integer and $s in {L, R}$; let $overline(s)$ be the other side. Replace each $x_L$ in $S$ by $8x + q$ on side $s$ and each $y_R$ by $8y - q$ on side $overline(s)$. In the new sequence consecutive elements lie on different sides and sum to a cube. The same holds without sides for $x |-> 8x$ applied to an object of kind $A$ or $H$.]
+#thm("Lemma 3 (lifting)")[Let $S$ be an object of a kind with sides, $q$ an integer or half-integer and $s in {L, R}$; let $overline(s)$ be the other side. Replace each $x_L$ in $S$ by $8x + q$ on side $s$ and each $y_R$ by $8y - q$ on side $overline(s)$. In the new sequence consecutive elements lie on different sides and sum to a cube. The same holds without sides for $x |-> 8x$ applied to an object of kind $A$ or $H$.]
 #proof[Consecutive elements of $S$ are some $x_L, y_R$ in one of the two orders, with $x + y = k^3$. Their images have different sides and sum to $8x + q + 8y - q = 8k^3 = (2k)^3$. For $A$ and $H$ take $q = 0$.]
 
 We say "the lift of $S$ with shift $q$ and first side $s$". When the target kind has no sides ($A$ or $H$), we lift in the same way and then forget the sides; sums are not affected.
 
-#thm("Lemma 3 (splitting)")[Let $n' >= 20$, and let $T$ be one of the seven kinds. The ground set of kind $T$ and size $n'$ is the disjoint union of the lifted ground sets given below. Each lifted set has size at least $floor((n' - 4) slash 8)$ and less than $n'$, and for $n' = 8m + t$ with $0 <= t <= 7$ its kind and the difference (size $- m$) depend only on $t$.]
+#thm("Lemma 4 (splitting)")[Let $n' >= 20$, and let $T$ be one of the seven kinds. The ground set of kind $T$ and size $n'$ is the disjoint union of the lifted ground sets given below. Each lifted set has size at least $floor((n' - 4) slash 8)$ and less than $n'$, and for $n' = 8m + t$ with $0 <= t <= 7$ its kind and the difference (size $- m$) depend only on $t$.]
 
 _The pieces._ Let $Lambda_L, Lambda_R$ be the largest elements on the two sides of the target ground set (if there are no sides, both are the largest element). Then $Lambda_R - Lambda_L$ is $1$ for $C$, $-1$ for $U$ and $0$ otherwise.
 
@@ -93,23 +103,23 @@ _Case 3._ For $A$ this is the lift of $H$, for $D$ and $Z$ it is the lift of $B$
 _Sizes._ In all cases the size is $floor((Lambda_s - r) slash 8)$ or larger, or one of the values in cases 2 and 3. For integers $Lambda_s - r >= n' - 3$. For half-integers $Lambda_s >= n' - 1/2$ and $r <= 7/2$, so $Lambda_s - r >= n' - 4$. All bounds have the form $floor((n' + c) slash 8)$ with a constant $c$, so (size $- m$) depends only on $t$, and so do the kinds.
 ]
 
-#thm("Remark 4 (detached element)")[The ground set of $Z$ of size $k$ is the ground set of $D$ of size $k$ together with $0_L$. So a class of kind $Z$ in case 1, 2 or 4 can also be covered by a lift of a $D$ of size $k$ and one single element, the lift of $0_L$. This is the number $r$ on the side that carries $8x + r$ (with $r = 0$ in case 2).]
+#thm("Remark 5 (detached element)")[The ground set of $Z$ of size $k$ is the ground set of $D$ of size $k$ together with $0_L$. So a class of kind $Z$ in case 1, 2 or 4 can also be covered by a lift of a $D$ of size $k$ and one single element, the lift of $0_L$. This is the number $r$ on the side that carries $8x + r$ (with $r = 0$ in case 2).]
 
 = Gluing
 
 A _gluing row_ for a member $(T; a, b)$ of $cal(F)$ and a residue $t$ is a sequence of pieces
 $ S_1, S_2, dots, S_K $
 where each $S_i$ is a lift of an object of a member of $cal(F)$ (possibly reversed) or a single number, such that for every $m$, with $n' = 8m + t$:
-+ the ground sets of the pieces are exactly the classes of Lemma 3 for $(T, n')$, where a class of kind $Z$ may be replaced as in Remark 4;
++ the ground sets of the pieces are exactly the classes of Lemma 4 for $(T, n')$, where a class of kind $Z$ may be replaced as in Remark 5;
 + for each $i < K$ the last element of $S_i$ and the first element of $S_(i+1)$ sum to a cube and, if $T$ has sides, lie on different sides;
 + the first element of $S_1$ and the last element of $S_K$ are the ends $a$ and $b$, in one order or the other.
 
 The ends of the pieces are fixed numbers that do not depend on $m$, so conditions 2 and 3 are finitely many additions.
 
-#thm("Lemma 5 (gluing)")[Let a gluing row for $(T; a, b)$ and $t$ be given, and let $n' = 8m + t$. If for each piece the object used in it exists in the size required, then an object $(T; a, b)$ of size $n'$ exists.]
-#proof[Write the pieces one after another. Each element of the ground set occurs exactly once by condition 1 and Lemma 3. Consecutive elements inside a piece are correct by Lemma 2, and at the joints by condition 2. The ends are correct by condition 3; reverse the sequence if necessary.]
+#thm("Lemma 6 (gluing)")[Let a gluing row for $(T; a, b)$ and $t$ be given, and let $n' = 8m + t$. If for each piece the object used in it exists in the size required, then an object $(T; a, b)$ of size $n'$ exists.]
+#proof[Write the pieces one after another. Each element of the ground set occurs exactly once by condition 1 and Lemma 4. Consecutive elements inside a piece are correct by Lemma 3, and at the joints by condition 2. The ends are correct by condition 3; reverse the sequence if necessary.]
 
-#thm("Proposition 6 (computer or hand check)")[For each of the $45$ members of $cal(F)$ and each $t in {0, dots, 7}$ the row in Appendix B is a gluing row.]
+#thm("Proposition 7 (computer or hand check)")[For each of the $45$ members of $cal(F)$ and each $t in {0, dots, 7}$ the row in Appendix B is a gluing row.]
 
 The program `check_tables.py` verifies this. It treats every set as arithmetic progressions whose last element is a linear function of $m$, so condition 1 is checked for all $m$ at once, not for samples.
 
@@ -124,63 +134,119 @@ The joints are $2 + 25 = 27$, $113 + 12 = 125$, $124 + 219 = 343$ and $691 + 640
 - $A$ with ends $10, 80$, reversed: $640$ and $80$.
 For $n' = 8m + 3$ all five have size $m$. Together they contain each of $1, dots, 8m + 3$ once.
 
-= Induction
+= Induction: rows for every $n >= 1000$
 
-#thm("Proposition 7 (base, by computer)")[$P(n)$ holds for every $n$ with $1000 <= n <= 8003$.]
+#thm("Proposition 8 (base, by computer)")[$P(n)$ holds for every $n$ with $1000 <= n <= 8003$.]
 
 For each of the 45 members and each of the 7004 sizes an explicit path was found by a heuristic search. It is stored as a certificate, and the separate program `check_base.cpp`, which shares no code with the search, rebuilds every path and checks the definition directly: every element once, right sides, cube sums, right ends. Result: #base.paths paths with #base.steps elements in total, no error.
 
-#thm("Theorem 8")[$P(n)$ holds for every $n >= 1000$.]
-#proof[Induction on $n$. For $1000 <= n <= 8003$ this is Proposition 7. Let $n >= 8004 = 8 dot 1000 + 4$ and assume $P(k)$ for all $k$ with $1000 <= k < n$. Take a member of $cal(F)$ and its row for $t = n mod 8$ (Proposition 6). By Lemma 3 every object used in the row has size at least $floor((n - 4) slash 8) >= 1000$ and less than $n$, so it exists by the induction hypothesis. By Lemma 5 the member has an object of size $n$. Hence $P(n)$.]
+#thm("Theorem 9")[$P(n)$ holds for every $n >= 1000$.]
+#proof[Induction on $n$. For $1000 <= n <= 8003$ this is Proposition 8. Let $n >= 8004 = 8 dot 1000 + 4$ and assume $P(k)$ for all $k$ with $1000 <= k < n$. Take a member of $cal(F)$ and its row for $t = n mod 8$ (Proposition 7). By Lemma 4 every object used in the row has size at least $floor((n - 4) slash 8) >= 1000$ and less than $n$, so it exists by the induction hypothesis. By Lemma 6 the member has an object of size $n$. Hence $P(n)$.]
 
-Theorem 1 is the case of member 43 of Theorem 8. $square$
+In particular, for every $n >= 1000$ there is a row of $1, dots, n$ that starts with $10$ and ends with $80$ (member 43).
 
-#thm("Corollary 9 (uses data of F. Nouvier)")[For every $n >= 473$ the numbers $1, dots, n$ can be arranged in a row so that every two neighbours sum to a perfect cube.]
-#proof[For $n >= 1000$ this is Theorem 1. For $473 <= n <= 999$ Nouvier @psg published a circle of $1, dots, n$ with cube neighbour sums; cut it at any place. The $527$ circles used here were checked directly from the definition by `small-n/check_circles.py`.]
+= Lifting and splitting with the factor 64
 
-#thm("Remark 10")[There is no such row for $2 <= n <= 294$ and for $344 <= n <= 384$.]
-#proof[In a row of $n >= 2$ numbers every number has a neighbour, and only the two ends have just one. The program `small-n/no_row.py` lists, for each $n$, the possible neighbours $k^3 - x$ of every $x$. For these $n$ some $x$ has none, or more than two numbers have at most one.]
+_Why not the factor $8$._ With the factor $8$ the numbers $1, dots, n$ split into the classes $0, plus.minus 1, plus.minus 2, plus.minus 3, 4$ modulo $8$. An even cube is divisible by $8$, so two numbers of the same parity from different classes never sum to a cube. The pieces would have to alternate in parity around the circle, which is impossible with three even and two odd classes. With the factor $64 = 4^3$ there are $33$ classes, and even numbers from different classes can sum to a cube, for example $2 + 6 = 8$. A single step from size about $n slash 64$ to $n$ is then enough.
+
+As in Lemma 3, if $x + y = k^3$ then $(64x + c) + (64y - c) = (4k)^3$. So an object of kind $C$ or $Z$ can be lifted by $x_L |-> 64x + c$, $y_R |-> 64y - c$, and an object of kind $A$ or $H$ by $x |-> 64x$; consecutive elements still sum to cubes.
+
+#thm("Lemma 10 (splitting)")[Let $n >= 64$. The set ${1, dots, n}$ is the disjoint union of the following $33$ classes, each of which is a lifted ground set.
++ Class $c in {1, dots, 31}$, the numbers $equiv plus.minus c$ modulo $64$: the lift with shift $c$ of the ground set of size $X = floor((n - c) slash 64)$ of kind $Z$ if $floor((n + c) slash 64) = X$, and of kind $C$ otherwise.
++ Class $0$, the multiples of $64$: the lift of the ground set of $A$ of size $floor(n slash 64)$.
++ Class $32$, the numbers $equiv 32$ modulo $64$: the lift of the ground set of $H$ of size $floor((n + 32) slash 64)$.
+If $n >= 64031$, all these sizes are at least $1000$.]
+#proof[Every integer is congruent modulo $64$ to exactly one of $0, 32, plus.minus 1, dots, plus.minus 31$, so the classes partition ${1, dots, n}$. In class $c$ the numbers $64x + c$ are those with $0 <= x <= X$, and the numbers $64y - c$ are those with $1 <= y <= Y$, where $Y = floor((n + c) slash 64)$. As $0 < 2c < 64$, we have $Y in {X, X + 1}$. For $Y = X$ this is the ground set of $Z$ of size $X$, and for $Y = X + 1$ that of $C$ of size $X$. Class $0$ is clear. In class $32$ the numbers are $64h$ with $h = 1/2, 3/2, dots$ and $h <= n slash 64$, which is the ground set of $H$ of the size given. The smallest size is at least $floor((n - 31) slash 64)$, which is at least $1000$ for $n >= 64031$.]
+
+= Circles for every $n >= 1000$
+
+Write $n = 64m + u$ with $0 <= u <= 63$. The kind that Lemma 10 gives for class $c$ depends only on $u$: it is $Z$ if $c <= u < 64 - c$ and $C$ otherwise. A _cyclic row_ for $u$ is a cyclic sequence of $33$ pieces $S_1, dots, S_33$, one for each class, such that
++ the piece for a class is the lift of an object of a member of $cal(F)$ (possibly reversed) whose kind is the kind of that class;
++ for each $i$ the last element of $S_i$ and the first element of $S_(i+1)$ sum to a cube, where $S_34 = S_1$.
+The ends of the pieces do not depend on $m$, so condition 2 consists of $33$ additions.
+
+#thm("Lemma 11 (cyclic gluing)")[Suppose there is a cyclic row for $u$, and let $n = 64m + u >= 64031$. Then $1, dots, n$ can be arranged in a circle with cube neighbour sums.]
+#proof[By Lemma 10 all required sizes are at least $1000$, so by Theorem 9 the objects used by the pieces exist. Write the lifted objects one after another around a circle. Every number $1, dots, n$ occurs exactly once by Lemma 10. Neighbours inside a piece sum to a cube because the piece is a lift, and neighbours at the $33$ joints by condition 2.]
+
+#thm("Proposition 12 (computer or hand check)")[For each $u in {0, dots, 63}$ the row in Appendix C is a cyclic row.]
+
+*Example.* The row for $u = 32$ begins $640 dots 5120 | 5528 dots 1752 | 992 dots 96 | dots.c$ and ends with $89$. The first piece is the lift of member 43 (kind $A$, ends $10, 80$): $64 dot 10 = 640$ and $64 dot 80 = 5120$. The second is the reversed lift of member 27 (kind $Z$, ends $27, 86$) with shift $24$: $64 dot 86 + 24 = 5528$ and $64 dot 27 + 24 = 1752$. The joints are $5120 + 5528 = 22^3$ and $1752 + 992 = 14^3$, and the circle closes with $89 + 640 = 9^3$.
+
+#thm("Theorem 13")[For every $n >= 64031$ the numbers $1, dots, n$ can be arranged in a circle with cube neighbour sums.]
+#proof[Lemma 11 and Proposition 12.]
+
+#thm("Proposition 14 (computer)")[For every $n$ with $1000 <= n <= 64030$ the numbers $1, dots, n$ can be arranged in a circle with cube neighbour sums.]
+One explicit circle for each of these 63,031 sizes was found by a heuristic search. They are stored as the circle for $n = 1000$ and, for each $n$, the circle for $n + 1$ as a rearrangement of a few slices of the circle for $n$ and the new number. A separate program rebuilds each circle and checks it from the definition. Result: 2,049,452,965 sums, no error.
+
+= Sizes below 1000
+
+#thm("Proposition 15 (data of F. Nouvier)")[For every $n$ with $473 <= n <= 999$ the numbers $1, dots, n$ can be arranged in a circle with cube neighbour sums.]
+Nouvier published such circles for $473 <= n <= 10000$ in @psg, in the public domain. The $527$ circles used here are copied in `small-n/circles.txt` and were checked again from the definition. The first of them, $n = 473$, was found by G. Resta @puzzle.
+
+#thm("Proposition 16")[For $3 <= n <= 472$ there is no circle.]
+#proof[In a circle of $n >= 3$ numbers every number $x$ has two different neighbours, and they are of the form $k^3 - x$. The following number $x$ has at most one possible neighbour in ${1, dots, n}$ different from $x$.
+#align(center, table(columns: 7, align: center, stroke: .4pt, inset: 5pt,
+  [$n$], [3–25], [26–59], [60–183], [184–234], [235–295], [296–472],
+  [$x$], [1], [4], [32], [108], [216], [256],
+  [smallest possible neighbour], [7], [23], [93], [17], [127], [87],
+  [next possible neighbour], [26], [60], [184], [235], [296], [473],
+))
+For example, for $x = 256$ the cubes above $256$ give $343 - 256 = 87$, then $512 - 256 = 256$, which is $x$ itself, and then $729 - 256 = 473$.]
+
+*Proof of Theorem 1.* Theorem 13 and Propositions 14, 15 and 16. $square$
+
+#thm("Proposition 17 (computer)")[Let $2 <= n <= 472$. The numbers $1, dots, n$ can be arranged in a row with cube neighbour sums if and only if $n = 305$, $n = 333$ or $n >= 385$.]
+The $90$ rows are listed in `small-n/rows.txt` and were checked from the definition. For $n = 305$ a row was already found by G. Resta @puzzle. For the other $381$ sizes there is no row:
+- For $2 <= n <= 294$ and $344 <= n <= 384$ some number has no possible neighbour, or more than two numbers have at most one. This is impossible in a row, where only the two ends have a single neighbour.
+- For $295 <= n <= 304$, $306 <= n <= 332$ and $334 <= n <= 343$ an exhaustive search finds no row. It branches on whether two given numbers are neighbours. It uses only that a number with two known neighbours has no others, that a number with two possible neighbours left must have both, and that a cycle must not close early. The largest case ($n = 339$) needs $442$ nodes. A general constraint solver gives the same answer for all $137$ sizes from $295$ to $343$ and from $385$ to $472$.
+
+*Proof of Theorem 2.* For $n >= 473$ cut a circle of Theorem 1 at any place. For $n <= 472$ this is Proposition 17. $square$
 
 = Computer checks and how to repeat them
 
 #table(columns: (auto, 1fr), stroke: .4pt, inset: 5pt,
-  [`python3 check_tables.py`], [Proposition 6: all 360 rows, for all $m$ (about a second).],
-  [`check_base data/family.txt data/base 1000 8003`], [Proposition 7: all #base.paths paths (about 20 seconds; build with `g++ -O2`).],
-  [`python3 small-n/check_circles.py DIR`], [Corollary 9: Nouvier's circles for $473 <= n <= 999$; `DIR` is a copy of @psg.],
-  [`python3 small-n/no_row.py`], [Remark 10.],
-  [`python3 build.py N ...`], [End-to-end test, not needed for the proof: builds the ordering of $1, dots, N$ from the rows and the base and checks it from the definition.],
+  [`python3 check_tables.py`], [Proposition 7: all 360 rows, for all $m$.],
+  [`check_base data/family.txt data/base 1000 8003`], [Proposition 8: all #base.paths paths.],
+  [`python3 circles/check_circle_rows.py`], [Proposition 12: all 64 cyclic rows, for all $m$.],
+  [`check_circles lean/cert`], [Proposition 14: all 63,031 circles.],
+  [`python3 small-n/check_small.py`], [Propositions 15 and 16, and the rows of Proposition 17.],
+  [`search_rows 2 472`], [Proposition 17: the exhaustive search.],
+  [`python3 build.py N ...`], [End-to-end test, not needed for the proof: builds a row of $1, dots, N$ and checks it.],
 )
-The end-to-end test was run for #base.tests All passed. The programs that searched for the family, the rows and the base paths are not part of the proof.
+Each check takes less than a minute. The programs that searched for the family, the rows and the base cases are not part of the proof.
 
-A second pair of checkers, in the folder `second-check`, was written separately from the first pair. Both report no error on the same data. `check_tables2.py` compares the sets element by element for $m = 12, 13, 40$; this suffices for condition 1, because the last element of every class and of every lifted set is linear in $m$ with the same slope $8$. `check_base2.c` checks all #base.paths paths.
+A second pair of checkers for Propositions 7 and 8, in the folder `second-check`, was written separately from the first pair. Both report no error on the same data. `check_tables2.py` compares the sets element by element for $m = 12, 13, 40$; this suffices for condition 1, because the last element of every class and of every lifted set is linear in $m$ with the same slope $8$.
 
-*Lean.* The folder `lean` contains a proof of Theorem 1 in Lean 4, without Mathlib. It follows Sections 2 to 5 and includes the base case: the paths of Proposition 7 are stored as rearrangements of slices, from each size to the next, and the Lean kernel evaluates the check. There is no `sorry` and no `native_decide`. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The statement is:
+*Lean.* The folder `lean` contains a proof of Theorem 1 in Lean 4, without Mathlib and without extra hypotheses. It includes all explicit paths and circles; the Lean kernel evaluates the checks. There is no `sorry` and no `native_decide`. The only axioms used are `propext`, `Classical.choice` and `Quot.sound`. The statement is:
 
 #block(inset: (left: 1em))[
 ```lean
-theorem CubeRow.cube_row (n : Nat) (hn : 1000 ≤ n) :
-    ∃ l : List Nat, l.Perm (List.range' 1 n) ∧
-      (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧
-      l.head? = some 10 ∧ l.getLast? = some 80
+theorem CubeRow.cube_circle_iff (n : Nat) (hn : 1 ≤ n) :
+    (∃ l : List Nat, l.Perm (List.range' 1 n) ∧
+      ∀ (i : Nat) (h : i < l.length),
+        ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3) ↔ 473 ≤ n
 ```
 ]
+Here `List.range' 1 n` is the list $1, 2, dots, n$, and the index `(i + 1) % l.length` makes the list a circle. (For $n = 1, 2$ this formal statement asks whether $1 + 1$ or $1 + 2$ is a cube.) The folder also contains the row statements for $n >= 1000$, with ends $10$ and $80$, and for $n >= 473$. Proposition 17 is not in Lean.
 
 = Relation to earlier work
 
-- _Squares._ R. Gerbicz proved in 2018 that $1, dots, n$ can be ordered with square neighbour sums for every $n >= 25$, and in a circle for every $n >= 32$ @gerbicz. We rely on @pc for the description of his proof. It multiplies a path by $49$, takes shifted copies and joins them. The proof here has the same outline: multiply, shift, join, use induction.
-- _Cubes, single values._ G. Resta found a row for $n = 305$ and a circle for $n = 473$ @puzzle. F. Nouvier reports circles for every $n$ from $473$ to $10000$, with certificates, and that no circle exists for $n < 473$; he states the existence of circles for all $n >= 473$ only as a conjecture @psg.
+- _Squares._ R. Gerbicz proved in 2018 that $1, dots, n$ can be arranged in a row with square neighbour sums for every $n >= 25$, and in a circle for every $n >= 32$ @gerbicz. We rely on @pc and @jan for the description of his proof. It multiplies a path by $49$, takes shifted copies and joins them. The proof here has the same outline: multiply, shift, join, use induction.
+- _Triangular and pentagonal numbers._ V. Jandhyala @jan adapted this scheme and settled the questions of Berlekamp and Guy on rows and circles with triangular and generalized pentagonal neighbour sums. In a closing remark he considers cubes with the factor $27$. He shows that the joining fails if all ends are at most $13$, proposes to give each block a short list of possible ends, and says that a complete proof needs such a list that reproduces itself, together with a base of rows. He leaves this open. The family $cal(F)$ is a self-reproducing list of this type, for the factor $8$.
+- _Cubes, single values._ A. Sahay found a row for $n = 386$. G. Resta found the row for $n = 305$ and the circle for $n = 473$, and believed that both are minimal @puzzle. F. Nouvier published circles for every $n$ from $473$ to $10000$, reported that no circle exists for $n < 473$, and conjectured circles for every $n >= 473$ @psg.
 - _Cubes, all large $n$._ In a research note @pc (version of 23 October 2026) Nouvier studies how Gerbicz's proof could be carried over to cubes, with the factors $125$ and $1331$. It says that nothing in it is a result yet. With the factor $125$, at most $220$ of the $252$ joining problems were solved. With $1331$ all $2664$ were solved in a simplified model, and the note estimates about $5 dot 10^11$ numbers in the base cases.
 
 What is different here:
-+ _The factor is $8$._ Since $4 equiv -4$ modulo $8$, the class of $4$ cannot be split between two copies. It is covered by chains of half-integers instead (kinds $H$, $B$, $U$).
++ _The factor $8$ for rows._ Since $4 equiv -4$ modulo $8$, the class of $4$ cannot be split between two copies. It is covered by chains of half-integers instead (kinds $H$, $B$, $U$).
 + _Two-sided objects._ In the kinds with sides each number occurs once on each side (apart from $0$ and the largest number in some kinds), so one object supplies both $8x + r$ and $8x - r$. No sign condition between two different paths is needed.
-+ _A closed family of $45$ kinds and end pairs._ It gives enough different ends for all $360$ joining problems, and its base case has about $2.8 dot 10^9$ numbers.
++ _The factor $64$ for circles._ Circles are closed in one step from the row family; no induction on circles is needed.
++ _The size of the base._ The base cases have about $4.8 dot 10^9$ numbers in total, few enough for the Lean kernel.
 
-= What is not proved here
+= What is not claimed
 
-- _Smaller $n$._ By Corollary 9 and Remark 10 only the $137$ values $295 <= n <= 343$ and $385 <= n <= 472$ are left. We did not decide which of them have a row. Resta found one for $n = 305$ @puzzle.
-- _Closed circles._ That $1, dots, n$ can be arranged in a circle for every large $n$ is not proved here: $10 + 80$ is not a cube.
-- _Novelty._ We searched and found no earlier proof. The search was not exhaustive, and the mersenneforum thread @gerbicz could not be opened.
+- _Novelty._ We searched and found no earlier proof of Theorem 1 or Theorem 2. The search was not exhaustive; the mersenneforum thread @gerbicz could not be opened, and MathSciNet and zbMATH were not searched.
+- _Lean._ Proposition 17, and so Theorem 2 for $n <= 472$, is not in Lean.
+- _Peer review._ Nobody outside this project has reviewed the proof.
 
 #set text(9pt)
 #set par(spacing: .75em)
@@ -196,7 +262,7 @@ Number, kind and ends.
 #v(1em)
 #set text(10.5pt)
 #heading(numbering: none)[Appendix B. The gluing rows]
-Each line belongs to a member of $cal(F)$ and a residue $t = n' mod 8$. A piece "$u$ ⟨$j$⟩ $v$" is a lift of member $j$, running from $u$ to $v$. The size of the object is $m$, or $m - 1$ for ⟨$j$−⟩, or $m + 1$ for ⟨$j$+⟩, where $n' = 8m + t$. A superscript ʳ means that member $j$ is used in reverse. A number standing alone is a detached element (Remark 4). "|$k$|" is a joint: the numbers left and right of it sum to $k^3$. The shift and the first side can be read off from the ends: an end $a_L$ of member $j$ goes to $8a + q$.
+Each line belongs to a member of $cal(F)$ and a residue $t = n' mod 8$. A piece "$u$ ⟨$j$⟩ $v$" is a lift of member $j$, running from $u$ to $v$. The size of the object is $m$, or $m - 1$ for ⟨$j$−⟩, or $m + 1$ for ⟨$j$+⟩, where $n' = 8m + t$. A superscript ʳ means that member $j$ is used in reverse. A number standing alone is a detached element (Remark 5). "|$k$|" is a joint: the numbers left and right of it sum to $k^3$. The shift and the first side can be read off from the ends: an end $a_L$ of member $j$ goes to $8a + q$.
 #v(.5em)
 #set text(6.9pt)
 #set par(justify: false, leading: .45em)
@@ -204,4 +270,16 @@ Each line belongs to a member of $cal(F)$ and a residue $t = n' mod 8$. A piece 
 #for r in data.rows [
   #if r.at(2) == 0 [#v(.35em)#text(8pt, weight: "bold")[Member #r.at(0): #data.fam.at(r.at(0)).at(1) with ends #data.fam.at(r.at(0)).at(2), #data.fam.at(r.at(0)).at(3)]\ ]
   *#r.at(2):* #h(.3em) #for x in r.at(3) { if type(x) == str [ #text(fill: rgb("#a33"))[|#x|] ] else if x.at(2) == none [#x.at(0)] else [#x.at(0)#text(fill: rgb("#357"))[⟨#x.at(2)⟩]#x.at(1)] } \
+]
+
+#pagebreak()
+#set text(10.5pt)
+#set par(justify: true, leading: .65em)
+#heading(numbering: none)[Appendix C. The 64 cyclic rows]
+The line $u$ is for $n = 64m + u$. A piece "$p$ ⟨$j$⟩ $q$" is a lift of member $j$ of $cal(F)$ that runs from $p$ to $q$. "|$k$|" is a joint: the numbers left and right of it sum to $k^3$. The last joint closes the circle. The class $c$ of a piece is the distance from $p$ to the nearest multiple of $64$, and the member is reversed if $p$ comes from its second end.
+#v(.5em)
+#set text(6.9pt)
+#set par(justify: false, leading: .45em)
+#for (u, row) in circ.enumerate() [
+  *#u:* #h(.3em) #for x in row [#x.at(0)#text(fill: rgb("#357"))[⟨#x.at(1)⟩]#x.at(2) #text(fill: rgb("#a33"))[|#x.at(3)|] ] \
 ]

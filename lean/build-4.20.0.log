@@ -1,0 +1,112 @@
+== Defs
+== Lift
+== Data
+== Row
+== Rows
+== Induction
+'CubeRow.cube_row_of_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+== Slices
+== Steps
+== Certificate
+== CircleData
+== CircleRow
+== CircleSlices
+== CircleCert
+== CircleStart
+== Base00 .. Base44 (rows) and Seg00 .. Seg15 (circles), 4 at a time
+seg_3: sizes 27740..32027, 48 blocks
+Seg03 ok 121 s
+seg_2: sizes 22657..27740, 49 blocks
+Seg02 ok 122 s
+seg_1: sizes 16037..22657, 49 blocks
+Seg01 ok 123 s
+seg_0: sizes 1000..16037, 55 blocks
+Seg00 ok 171 s
+seg_4: sizes 32027..35803, 47 blocks
+Seg04 ok 126 s
+seg_5: sizes 35803..39218, 47 blocks
+Seg05 ok 127 s
+seg_6: sizes 39218..42359, 47 blocks
+Seg06 ok 128 s
+seg_7: sizes 42359..45282, 47 blocks
+Seg07 ok 130 s
+seg_8: sizes 45282..48027, 47 blocks
+Seg08 ok 134 s
+seg_9: sizes 48027..50624, 47 blocks
+Seg09 ok 134 s
+seg_10: sizes 50624..53094, 46 blocks
+Seg10 ok 134 s
+seg_11: sizes 53094..55454, 46 blocks
+Seg11 ok 144 s
+seg_12: sizes 55454..57717, 47 blocks
+Seg12 ok 143 s
+seg_13: sizes 57717..59896, 46 blocks
+Seg13 ok 143 s
+seg_14: sizes 59896..61997, 45 blocks
+Seg14 ok 141 s
+seg_15: sizes 61997..64030, 46 blocks
+Seg15 ok 119 s
+Base00 ok 125 s
+Base02 ok 125 s
+Base01 ok 125 s
+Base03 ok 122 s
+Base06 ok 125 s
+Base04 ok 129 s
+Base05 ok 127 s
+Base07 ok 125 s
+Base09 ok 128 s
+Base10 ok 130 s
+Base08 ok 136 s
+Base11 ok 134 s
+Base12 ok 129 s
+Base13 ok 132 s
+Base14 ok 131 s
+Base15 ok 124 s
+Base16 ok 120 s
+Base17 ok 120 s
+Base18 ok 127 s
+Base19 ok 127 s
+Base20 ok 139 s
+Base21 ok 142 s
+Base22 ok 141 s
+Base23 ok 133 s
+Base24 ok 123 s
+Base25 ok 122 s
+Base26 ok 120 s
+Base27 ok 125 s
+Base28 ok 119 s
+Base29 ok 121 s
+Base30 ok 125 s
+Base31 ok 126 s
+Base32 ok 125 s
+Base33 ok 123 s
+Base34 ok 123 s
+Base35 ok 123 s
+Base36 ok 119 s
+Base37 ok 118 s
+Base38 ok 120 s
+Base39 ok 120 s
+Base43 ok 49 s
+Base40 ok 121 s
+Base41 ok 119 s
+Base42 ok 118 s
+Base44 ok 51 s
+== Final
+CubeRow.cube_row : ∀ (n : Nat),
+  1000 ≤ n →
+    ∃ l,
+      l.Perm (List.range' 1 n) ∧
+        (∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3) ∧ l.head? = some 10 ∧ l.getLast? = some 80
+CubeRow.cube_row_eventually : ∃ n₀,
+  ∀ (n : Nat), n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
+'CubeRow.cube_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_row_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+== CircleFinal
+CubeRow.cube_circle : ∀ (n : Nat),
+  1000 ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3
+CubeRow.cube_circle_eventually : ∃ n₀,
+  ∀ (n : Nat),
+    n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3
+'CubeRow.cube_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_circle_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALL COMPILED

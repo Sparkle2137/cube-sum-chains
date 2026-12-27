@@ -1,4 +1,4 @@
-Second full build, separate machine, 2 jobs at a time.
+Build of every file, 2 jobs at a time, done in stages (unchanged files were not compiled again).
 Lean (version 4.33.0, commit 5da8a13c67369827303c441170d2f4051339df4c, Release)
 Defs, Lift, Data, Row, Rows, Induction, Slices, Steps, Certificate: ok
 Base00 ok 77 s
@@ -56,4 +56,39 @@ CubeRow.cube_row_eventually : ∃ n₀,
   ∀ (n : Nat), n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
 'CubeRow.cube_row' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CubeRow.cube_row_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+CircleData, CircleRow, CircleSlices, CircleCert, CircleStart: ok
+Seg00 ok 131 s
+Seg01 ok 45 s
+Seg02 ok 30 s
+Seg03 ok 48 s
+Seg04 ok 85 s
+Seg05 ok 76 s
+Seg06 ok 30 s
+Seg07 ok 25 s
+Seg08 ok 20 s
+Seg09 ok 19 s
+Seg10 ok 18 s
+Seg11 ok 18 s
+Seg12 ok 19 s
+Seg13 ok 20 s
+Seg14 ok 20 s
+Seg15 ok 18 s
+== CircleFinal
+CubeRow.cube_circle : ∀ (n : Nat),
+  1000 ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3
+CubeRow.cube_circle_eventually : ∃ n₀,
+  ∀ (n : Nat),
+    n₀ ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3
+'CubeRow.cube_circle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_circle_eventually' depends on axioms: [propext, Classical.choice, Quot.sound]
+SmallCheck, SmallData, Small0, Small1, Small2, Small3, CircleSmall: ok
+== CircleAll
+CubeRow.cube_circle_iff : ∀ (n : Nat),
+  1 ≤ n →
+    ((∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i < l.length), ∃ k, l[i] + l[(i + 1) % l.length] = k ^ 3) ↔
+      473 ≤ n)
+CubeRow.cube_row_473 : ∀ (n : Nat),
+  473 ≤ n → ∃ l, l.Perm (List.range' 1 n) ∧ ∀ (i : Nat) (h : i + 1 < l.length), ∃ k, l[i] + l[i + 1] = k ^ 3
+'CubeRow.cube_circle_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeRow.cube_row_473' depends on axioms: [propext, Classical.choice, Quot.sound]
 ALL COMPILED

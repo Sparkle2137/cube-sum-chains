@@ -27,3 +27,10 @@ pc:
   author: "Nouvier, Frédéric"
   date: 2026-10-23
   url: https://github.com/math-cafe/powercycle
+jan:
+  type: article
+  title: "Triangular and pentagonal chains: 1, ..., n in a row with every neighbouring sum triangular (preprint, 20 November 2026)"
+  author: "Jandhyala, Vamshi"
+  date: 2026-11-20
+  serial-number: {doi: "10.5281/zenodo.24397796"}
+  url: https://doi.org/10.5281/zenodo.24397796

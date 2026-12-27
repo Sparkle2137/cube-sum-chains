@@ -3,3 +3,5 @@ __pycache__/
 /check_base2
 *.olean
 *.ilean
+/check_circles
+/search_rows
